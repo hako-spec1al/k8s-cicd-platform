@@ -108,3 +108,17 @@ kubectl -n monitoring get secret monitoring-grafana \
   -o jsonpath='{.data.admin-password}' | base64 --decode
 printf '\n'
 ```
+
+## VS Code port-forward tasks
+
+Run **Port-forward: All services (8000, 3000, 8082, 9090)** to start the
+forwards in order: API first, then Grafana, Argo CD, and Prometheus. The task
+waits for each `kubectl port-forward` process to print its `Forwarding from`
+ready message before starting the next one. This avoids launching all
+port-forwards simultaneously, which can fail intermittently in the Codespace.
+There is no need to start **Port-forward: API 8000** separately first; run an
+individual port-forward task only when you want that service by itself.
+
+If a task fails, inspect its terminal output for the specific Kubernetes or
+TLS error, then retry that individual task after resolving the underlying
+issue.

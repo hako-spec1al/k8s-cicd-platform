@@ -20,8 +20,8 @@
                 ],
                 "background": {
                     "activeOnStart": true,
-                    "beginsPattern": "^Forwarding from ",
-                    "endsPattern": "^error:"
+                    "beginsPattern": "^error:",
+                    "endsPattern": "^Forwarding from "
                 }
             }
         },
@@ -44,8 +44,8 @@
                 ],
                 "background": {
                     "activeOnStart": true,
-                    "beginsPattern": "^Forwarding from ",
-                    "endsPattern": "^error:"
+                    "beginsPattern": "^error:",
+                    "endsPattern": "^Forwarding from "
                 }
             }
         },
@@ -68,8 +68,8 @@
                 ],
                 "background": {
                     "activeOnStart": true,
-                    "beginsPattern": "^Forwarding from ",
-                    "endsPattern": "^error:"
+                    "beginsPattern": "^error:",
+                    "endsPattern": "^Forwarding from "
                 }
             }
         },
@@ -92,8 +92,8 @@
                 ],
                 "background": {
                     "activeOnStart": true,
-                    "beginsPattern": "^Forwarding from ",
-                    "endsPattern": "^error:"
+                    "beginsPattern": "^error:",
+                    "endsPattern": "^Forwarding from "
                 }
             }
         },
@@ -105,7 +105,7 @@
                 "Port-forward: Argo CD 8082",
                 "Port-forward: Prometheus 9090"
             ],
-            "dependsOrder": "parallel",
+            "dependsOrder": "sequence",
             "problemMatcher": []
             //"runOptions": { "runOn": "folderOpen" }
             // Uncomment the above line to automatically start port-forwarding when the workspace is opened

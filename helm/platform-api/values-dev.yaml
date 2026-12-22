@@ -1,10 +1,10 @@
 replicaCount: 1
-appVersion: sha-87fef222e860de56b911ece9fc2cdcb583acdedb
+appVersion: sha-0f35c694a31d4f9d768bd2962dcce9de6e71b263
 image:
-    repository: ghcr.io/hako-spec1al/k8s-cicd-platform
-    tag: sha-87fef222e860de56b911ece9fc2cdcb583acdedb
+  repository: ghcr.io/hako-spec1al/k8s-cicd-platform
+  tag: sha-0f35c694a31d4f9d768bd2962dcce9de6e71b263
 #keep override
 ingress:
-    host: platform-dev.local
+  host: platform-dev.local
 networkPolicy:
-    enabled: true
+  enabled: true

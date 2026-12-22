@@ -13,14 +13,14 @@ grafana:
         enabled: false
     resources:
         requests:
-            cpu: 25m
-            memory: 128Mi
-        limits:
-            cpu: 200m
-            memory: 512Mi
+            cpu: 100m
+            memory: 256Mi
+        limits: 
+            cpu: 1000m #upgrade from 500m to avoid OOM errors and handle spike querry
+            memory: 1024Mi #cache for querry
     livenessProbe:
         initialDelaySeconds: 180
-        timeoutSeconds: 10
+        timeoutSeconds: 15 #increase timeout to avoid false positives on slow queries
         failureThreshold: 6
 
 alertmanager:
@@ -77,8 +77,9 @@ prometheus:
                 cpu: 100m
                 memory: 256Mi
             limits:
-                cpu: 500m
-                memory: 768Mi
+                cpu: 1500m #scan/query can be CPU intensive, especially with many targets and high cardinality metrics
+                #ez scan/compress TSDB
+                memory: 2048Mi
         storageSpec:
             emptyDir: {}
     livenessProbe:

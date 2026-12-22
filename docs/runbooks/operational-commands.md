@@ -39,6 +39,29 @@ kubectl -n monitoring port-forward --address 0.0.0.0 svc/monitoring-grafana 3000
 
 The Grafana Service name may vary by Helm release; confirm it with `kubectl -n monitoring get svc`. Open port `3000` in Codespaces or browse to `http://127.0.0.1:3000` locally.
 
+## Port-forward TLS errors
+
+If `kubectl port-forward` reports `x509: certificate is valid for ... not
+<node-ip>`, the workload may be healthy while the API server cannot verify the
+kubelet certificate on the node hosting the pod. Check the context, node IPs,
+rollout status, and pod placement before changing the cluster:
+
+```bash
+kubectl config current-context
+kubectl get nodes -o wide
+kubectl -n monitoring get pods -o wide
+kubectl -n argocd get pods -o wide
+```
+
+Compare the IP in the error with the node hosting the affected pod. Do not
+recreate the cluster or manually delete certificates to fix this symptom. If a
+restart is needed, `k3d cluster stop platform` followed by
+`k3d cluster start platform` preserves the cluster rather than deleting it;
+then wait for nodes to become `Ready` and retry port-forwarding. If the
+mismatch remains, save the diagnostics and back up important data before
+following the K3s certificate-maintenance procedure for the k3d node. See the
+[related incident report](../incidents/2026-11-k3d-kubelet-certificate-port-forward.md).
+
 ### Provision or refresh the Platform API dashboard
 
 Grafana loads labeled dashboard ConfigMaps from the `monitoring` namespace. Run these commands from the repository root after changing `monitoring/dashboard/dashboard.json`:
